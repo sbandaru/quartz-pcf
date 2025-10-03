@@ -1,0 +1,15 @@
+applications:
+- name: quartz-pcf
+memory: 1024M
+instances: 3 # three pods/instances
+path: target/quartz-pcf-1.0.0.jar
+buildpacks:
+- java_buildpack
+env:
+JBP_CONFIG_JAVA_MAIN: '{ "arguments": "" }'
+JAVA_OPTS: "-Djava.security.egd=file:/dev/./urandom"
+JDBC_URL: "jdbc:postgresql://YOUR_PG_HOST:5432/quartz"
+JDBC_USERNAME: "quartz"
+JDBC_PASSWORD: "quartz"
+services:
+- your-postgres-service # if using CF service binding (VCAP_SERVICES)

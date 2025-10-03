@@ -1,0 +1,17 @@
+-- Minimal excerpt — use official Quartz 2.3.x PostgreSQL DDL; keep prefix QRTZ_
+-- You can copy from: org/quartz/impl/jdbcjobstore/tables_postgres.sql in Quartz distro.
+-- Example beginnings:
+CREATE TABLE QRTZ_JOB_DETAILS (
+SCHED_NAME VARCHAR(120) NOT NULL,
+JOB_NAME VARCHAR(200) NOT NULL,
+JOB_GROUP VARCHAR(200) NOT NULL,
+DESCRIPTION VARCHAR(250) NULL,
+JOB_CLASS_NAME VARCHAR(250) NOT NULL,
+IS_DURABLE BOOL NOT NULL,
+IS_NONCONCURRENT BOOL NOT NULL,
+IS_UPDATE_DATA BOOL NOT NULL,
+REQUESTS_RECOVERY BOOL NOT NULL,
+JOB_DATA BYTEA NULL,
+PRIMARY KEY (SCHED_NAME,JOB_NAME,JOB_GROUP)
+);
+-- ... (include full Quartz schema here)
